@@ -100,4 +100,24 @@ function send() {
 </script>
 
 </body>
+
+<script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+
+<script>
+const socket = io("http://localhost:3000");
+
+function send() {
+  let input = document.getElementById("input");
+
+  socket.emit("message", input.value);
+  addMessage(input.value, "me");
+
+  input.value = "";
+}
+
+socket.on("message", msg => {
+  addMessage(msg, "other");
+});
+</script>
+  
 </html>
